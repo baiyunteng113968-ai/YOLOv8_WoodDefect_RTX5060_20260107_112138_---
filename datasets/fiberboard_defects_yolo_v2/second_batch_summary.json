@@ -1,0 +1,42 @@
+{
+  "existing_dataset": "/Users/bytedance/Desktop/YOLOv8_WoodDefect_RTX5060_20260107_112138_副本/datasets/fiberboard_defects_yolo",
+  "second_batch_root": "/Users/bytedance/Desktop/YOLOv8_WoodDefect_RTX5060_20260107_112138_副本/datasets/第二批标注数据",
+  "output_dataset": "/Users/bytedance/Desktop/YOLOv8_WoodDefect_RTX5060_20260107_112138_副本/datasets/fiberboard_defects_yolo_v2",
+  "seed": 42,
+  "split_ratio": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.09999999999999995
+  },
+  "existing_image_counts": {
+    "train": 2212,
+    "val": 628,
+    "test": 107
+  },
+  "second_batch_image_counts": {
+    "val": 154,
+    "train": 1219,
+    "test": 158
+  },
+  "second_batch_group_count": 1084,
+  "second_batch_sample_count": 1531,
+  "second_batch_empty_label_images": 4,
+  "second_batch_object_counts": {
+    "深色斑点": 672,
+    "油污": 332,
+    "纤维素聚集": 250,
+    "板面凹坑": 244,
+    "杂质": 116,
+    "板面破损": 96,
+    "透裂": 33,
+    "划痕": 19
+  },
+  "duplicate_stems": {
+    "Image_20260412130111620_tile_1_3": 2,
+    "Image_20260412144150688_tile_1_2": 2,
+    "Image_20260412150024496_tile_4_3": 2,
+    "Image_20260412150201701_tile_5_3": 2,
+    "Image_20260412150307425_tile_7_2": 2,
+    "Image_20260412153102767_tile_2_2": 2
+  }
+}

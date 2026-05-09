@@ -1,0 +1,14 @@
+path: datasets/fiberboard_defects_yolo_v2_aug
+train: images/train
+val: images/val
+test: images/test
+names:
+- 透裂
+- 板面破损
+- 杂质
+- 板面凹坑
+- 划痕
+- 纤维素聚集
+- 油污
+- 深色斑点
+nc: 8

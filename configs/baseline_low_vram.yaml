@@ -1,0 +1,82 @@
+# /Users/bytedance/Desktop/YOLOv8_WoodDefect_RTX5060_20260107_112138_副本/configs/baseline_low_vram.yaml
+# YOLOv8 Baseline Configuration - Low VRAM Optimized for RTX 5060 Laptop
+experiment_name: "baseline_low_vram"
+description: "YOLOv8 baseline model optimized for 8GB VRAM laptop GPU"
+
+# Model Configuration
+model:
+  name: "yolov8n"  # Use nano version for low VRAM
+  pretrained: true
+  modifications: []
+
+# Data Configuration  
+data:
+  path: "datasets/fiberboard_defects_yolo/data.yaml"
+  
+# Training Configuration - Optimized for RTX 5060 Laptop
+training:
+  epochs: 100
+  batch_size: 8        # Start with 8, reduce to 4 or 2 if OOM
+  imgsz: 640          # Reduce to 512 if VRAM insufficient
+  device: "auto"      # Will use CUDA GPU 0
+  workers: 6          # Laptop optimized: 4-8 workers
+  seed: 42
+  
+  # Memory optimization
+  amp: true           # Enable Automatic Mixed Precision (CRITICAL for VRAM)
+  cache: false        # Disable caching to save VRAM
+  
+  # Optimizer settings
+  optimizer: "AdamW"
+  lr0: 0.001
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  
+  # Scheduler - reduced warmup for faster start
+  warmup_epochs: 3    # Reduced from 5 to save time
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  
+  # Early stopping for laptops
+  patience: 10        # Early stopping patience
+
+# Validation
+validation:
+  save_json: true
+  save_hybrid: false
+  conf: 0.25
+  iou: 0.7
+  max_det: 300
+  half: false         # Keep false for stability
+  dnn: false
+  plots: true
+
+# Output
+output:
+  project: "runs"
+  name: null  # Will be set to experiment_name
+  exist_ok: false
+  save_dir: null  # Will be auto-generated
+  
+# Augmentation - Moderate settings for stability
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+
+# Low VRAM specific settings
+low_vram:
+  fallback_batch_sizes: [4, 2]     # Try these if batch_size=8 fails
+  fallback_imgsz: [512]            # Try this if imgsz=640 fails  
+  recommended_workers: [4, 6, 8]   # Laptop CPU core considerations
+  memory_fraction: 0.8             # Reserve 20% GPU memory for system

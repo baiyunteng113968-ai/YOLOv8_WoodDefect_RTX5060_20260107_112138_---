@@ -1,0 +1,9 @@
+# 纤维板缺陷检测数据集配置（多类别）
+path: datasets/fiberboard_defects_yolo
+train: images/train
+val: images/val
+test: images/test
+
+# 8类缺陷
+names: ['透裂', '板面破损', '杂质', '板面凹坑', '划痕', '纤维素聚集', '油污', '深色斑点']
+nc: 8
